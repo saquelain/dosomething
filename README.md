@@ -1,41 +1,14 @@
-# Tongue Tied
+# dosomething
 
-A one-button game about a round frog who swings by his tongue.
+Odd things to open in a browser. Nothing to install or build: open the `index.html` in a folder.
 
-| | | |
-| --- | --- | --- |
-| ![Swinging through the swamp in the morning](docs/morning.jpg) | ![Full of flies at sunset](docs/sunset.jpg) | ![The swamp at night](docs/night.jpg) |
-
-## Play
-
-Open `index.html` in a browser. There is nothing to install or build. It works with a mouse, a finger, or the space bar.
-
-- **Hold** to grab the ringed flower. **Let go** to fly.
-- Eat flies. Eight fill him up, and a full frog burps himself out of the pond once.
-- Lily pads bounce you, then sink.
-- Pink buds snap if you hang on for a second. Dragonflies carry you along.
-
-The swamp is different every time and gets harder as you go. Your best distance is kept in the browser.
-
-## Files
-
-| File | What it does |
+| | |
 | --- | --- |
-| `world.js` | The game itself: physics, level making, rules. No drawing, no browser. |
-| `draw.js` | Paints the frog and the swamp. There are no image files. |
-| `sound.js` | Makes the sounds from tones and noise. There are no audio files. |
-| `main.js` | Input, score, pausing. |
-
-## Checks
+| [![A study with a model of itself on the table](you-are-here/docs/room.jpg)](you-are-here) | [![A frog swinging by his tongue](tongue-tied/docs/sunset.jpg)](tongue-tied) |
+| **[You Are Here](you-are-here)**: a room with a model of itself on the table. Go in. | **[Tongue Tied](tongue-tied)**: a frog, a swamp and one button. |
 
 ```bash
 npm test
 ```
 
-A bot that looks ahead must cross every test swamp to 300 m without falling, so the levels are possible. The page is also played in a real browser if Playwright is installed.
-
-To see how far players of different skill get:
-
-```bash
-npm run playtest
-```
+An earlier puzzle, Tributary, is in the history at `c3c774c`.

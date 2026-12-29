@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You Are Here</title>
+<meta name="claude:search" content="You Are Here is a realistic 3D room with a model of itself on the table. Go into the model and you are in the same room, with another model on the table, for ever. Drop a marble in the model and a boulder falls through your ceiling. Look behind you and see who is leaning over the table.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  color-scheme: dark;
+  background: #120c08; color: #fff;
+  font: 500 16px/1.35 'Bricolage Grotesque', system-ui, sans-serif;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#stage:active { cursor: grabbing; }
+
+button {
+  min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px;
+  font: inherit; color: #fff; background: rgb(18 12 8 / .66); cursor: pointer;
+  transition: background .15s, opacity .2s;
+}
+button:hover { background: rgb(18 12 8 / .88); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 3px solid #ffd58a; outline-offset: 2px; }
+.main { background: #f3dfb4; color: #1c120a; font-weight: 700; font-size: 18px; min-height: 54px; }
+.main:hover { background: #fff0cc; }
+
+#foot { position: fixed; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); padding: 0 12px; display: grid; justify-items: center; gap: 14px; pointer-events: none; }
+#does { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#does button { pointer-events: auto; }
+#says {
+  max-width: 30ch; min-height: 2.6em; display: grid; align-items: end; text-align: center; text-wrap: balance;
+  font-size: clamp(20px, 3.1vmin, 28px); font-weight: 700; line-height: 1.2;
+  text-shadow: 0 1px 3px #000c, 0 0 22px #000c;
+  opacity: 0; transition: opacity .6s;
+}
+#says.on { opacity: 1; }
+#mute { position: fixed; top: 10px; right: 10px; min-height: 44px; font-size: 14px; padding: 0 14px; }
+#wait, #sorry { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 14px; padding: 24px; pointer-events: none; font-size: 20px; }
+#sorry img { width: min(100%, 720px); border-radius: 12px; margin: 0 auto; display: block; }
+
+@media (max-width: 640px) {
+  #does { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; max-width: 440px; }
+  #does button { grid-column: span 2; padding: 0 6px; font-size: 15px; line-height: 1.1; }
+  #does .main { grid-column: span 3; font-size: 18px; }
+}
+@media (max-height: 460px) { #foot { gap: 6px; bottom: 8px; } #says { min-height: 0; } .main { min-height: 46px; } }
+@media (prefers-reduced-motion: reduce) { #says, button { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="A green study lit by a desk lamp. On the table stands a model of the same room, with a smaller model on its own table."></canvas>
+
+<div id="wait">Building the room…</div>
+<div id="sorry" hidden>
+  <img src="docs/room.jpg" alt="The room, with a model of itself on the table">
+  <p>This browser cannot draw the room live, so here is a picture of it.</p>
+</div>
+
+<div id="foot">
+  <p id="says" role="status"></p>
+  <div id="does" hidden>
+    <button id="in" class="main" type="button">Go in</button>
+    <button id="out" class="main" type="button">Go out</button>
+    <button id="behind" type="button">Look behind you</button>
+    <button id="marble" type="button">Drop the marble</button>
+    <button id="lamp" type="button">Switch the lamp</button>
+  </div>
+</div>
+<button id="mute" type="button" aria-pressed="false">Sound on</button>
+
+<script src="world.js"></script>
+<script src="you.js"></script>
+<script src="shaders.js"></script>
+<script src="room.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

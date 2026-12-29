@@ -1,11 +1,10 @@
 {
-  "name": "tongue-tied",
-  "version": "1.0.0",
-  "description": "A one-button game about a round frog who swings by his tongue.",
+  "name": "dosomething",
   "private": true,
+  "description": "A small collection of odd things to open in a browser",
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "playtest": "node test/playtest.js"
+    "test": "node --test tongue-tied/test/*.test.js && node --test you-are-here/test/*.test.js",
+    "playtest": "node tongue-tied/test/playtest.js"
   },
   "engines": { "node": ">=20" }
 }
