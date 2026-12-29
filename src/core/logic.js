@@ -17,6 +17,7 @@ export const RULES = {
   clue: { level: 0, cost: 0 },
   drawn: { level: 0, cost: 0 },
   back: { level: 0, cost: 0 },
+  only: { level: 1, cost: 1 },
   upstream: { level: 1, cost: 1 },
   full: { level: 1, cost: 1 },
   exit: { level: 1, cost: 1 },
@@ -155,6 +156,12 @@ export class Reasoner {
   }
 
   // --- Level 1: one cell and its neighbours ----------------------------------
+
+  /** With one mouth, all the water leaves by it. */
+  ruleOnly() {
+    const { mouths } = this.puzzle;
+    return mouths.length === 1 && this.setLo(mouths[0], this.n, 'only', []);
+  }
 
   /** Add up what is already drawn into each cell. */
   ruleUpstream() {
@@ -480,6 +487,7 @@ export class Reasoner {
   /** The mouths together carry every cell on the board. */
   ruleBalance() {
     const { mouths } = this.puzzle;
+    if (mouths.length === 1) return false; // ruleOnly has said it
     let any = false;
     for (const m of mouths) {
       const others = mouths.filter((x) => x !== m);
@@ -561,7 +569,7 @@ export class Reasoner {
   /** Apply the easiest rules that still say something. Returns their level, or 0. */
   step(maxLevel = 4) {
     const levels = [
-      [this.ruleUpstream, this.ruleFull, this.ruleExit, this.ruleNeed, this.ruleLoop],
+      [this.ruleOnly, this.ruleUpstream, this.ruleFull, this.ruleExit, this.ruleNeed, this.ruleLoop],
       [this.ruleSupply, this.ruleShare, this.ruleRest],
       [this.ruleBalance, this.rulePocketEscape, this.ruleReach, this.ruleTrunk],
       [this.ruleCombine],

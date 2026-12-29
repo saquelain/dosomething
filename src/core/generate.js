@@ -136,7 +136,7 @@ export function generate({ seed, w = 7, h = w, grade: name = 'medium', mouths: w
     }
     if (!best) continue;
     return {
-      ...best.puzzle, solution: flow, grade: name, level: best.g.level, score: best.g.score, seed: String(seed), tries,
+      ...best.puzzle, solution: Array.from(flow), grade: name, level: best.g.level, score: best.g.score, seed: String(seed), tries,
     };
   }
 }

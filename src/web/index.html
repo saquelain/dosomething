@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tributary puzzle</title>
+<meta name="claude:search" content="Tributary is a logic puzzle game about rivers, played on an island drawn like a survey map. Drag from cell to cell to draw streams until every cell drains to the sea and every number matches the water passing through it. It has four puzzles a day, puzzles on demand in several sizes and difficulties, hints that explain their reasoning, and an atlas of finished maps. A grid puzzle in the family of Slitherlink and Sudoku.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tributary</h1>
+    <p id="sheet-line">Drawing up today’s sheet…</p>
+  </header>
+
+  <section id="sea" aria-label="Map">
+    <canvas id="map" tabindex="0" role="application" aria-label="Puzzle map" aria-describedby="keys"></canvas>
+    <p id="say" class="unseen" aria-live="assertive"></p>
+    <p id="wait" hidden>Surveying a new sheet…</p>
+  </section>
+
+  <aside>
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div id="tools" role="group" aria-label="Moves">
+      <button id="undo" type="button">Undo</button>
+      <button id="redo" type="button">Redo</button>
+      <button id="hint" type="button">Hint</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+
+    <section id="today">
+      <h2 id="today-title">Today</h2>
+      <div id="daily"></div>
+    </section>
+
+    <section id="rules">
+      <h2>How to play</h2>
+      <ol>
+        <li>Rain falls on every cell. Each cell sends its water to one neighbour, and all of it must reach the sea at a river mouth.</li>
+        <li>A number says how many cells drain through that cell, counting itself.</li>
+        <li>Streams never run in a loop.</li>
+      </ol>
+      <p>Drag from cell to cell to draw a stream the way it flows, or start at a mouth and drag inland. Tap a cell to erase its stream. Tap the border between two cells to put up a dam, your own note that nothing crosses there.</p>
+      <p id="keys">On a keyboard, use the arrow keys to move, Shift with an arrow to draw, Alt with an arrow to dam, Delete to erase, Z to undo, Y to redo and H for a hint.</p>
+    </section>
+
+    <section id="more">
+      <h2>Another sheet</h2>
+      <form id="new">
+        <label for="size">Size
+          <select id="size"><option value="5">5 × 5</option><option value="6">6 × 6</option><option value="7" selected>7 × 7</option><option value="8">8 × 8</option><option value="9">9 × 9</option></select>
+        </label>
+        <label for="grade">Difficulty
+          <select id="grade"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="expert">Expert</option></select>
+        </label>
+        <button type="submit">Draw it up</button>
+      </form>
+      <label id="totals-label" for="totals"><input id="totals" type="checkbox" checked> Show running totals</label>
+    </section>
+
+    <section id="atlas">
+      <h2 id="atlas-title">Atlas</h2>
+      <p id="atlas-empty">Sheets you finish are kept here, in this browser.</p>
+      <div id="plates"></div>
+    </section>
+  </aside>
+</main>
+<script>
+/*CORE*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

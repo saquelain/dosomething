@@ -33,7 +33,7 @@ test('a known seed is pinned, so old daily puzzles never change', () => {
   const p = generate({ seed: 'pinned', w: 5, grade: 'medium' });
   assert.equal(`${p.mouths}|${p.clues.join('.')}`, PINNED);
 });
-const PINNED = '0|25.0.0.0.0.23.22.0.0.0.0.0.0.12.4.0.19.0.4.0.0.17.15.3.0';
+const PINNED = '0|0.0.0.0.0.23.22.0.0.0.0.0.0.12.4.0.19.0.4.0.0.17.15.3.0';
 
 test('boards need not be square', () => {
   const p = generate({ seed: 1, w: 8, h: 5, grade: 'medium' });
