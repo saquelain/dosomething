@@ -75,6 +75,27 @@ test('keyboard and touch are the same one button', options, async () => {
   assert.deepEqual([...page.errors, ...phone.errors], []);
 });
 
+test('inside a sandboxed frame, a click brings the keyboard too', options, async () => {
+  const page = await open();
+  // Sandboxed frames may not load file: scripts, so answer for a made-up site instead.
+  await page.route('http://swamp.test/**', (route) => {
+    const name = new URL(route.request().url()).pathname.slice(1);
+    return name === 'outer'
+      ? route.fulfill({ contentType: 'text/html', body: '<iframe sandbox="allow-scripts" src="/index.html" style="width:800px;height:500px"></iframe>' })
+      : route.fulfill({ path: join(__dirname, '..', name) });
+  });
+  await page.goto('http://swamp.test/outer');
+  const frame = await (await page.waitForSelector('iframe')).contentFrame();
+  await frame.waitForFunction(() => globalThis.TongueTied?.game);
+  await page.mouse.move(300, 300);
+  await page.mouse.down();
+  await page.mouse.up();
+  assert.equal((await look(frame)).holding, false);
+  await page.keyboard.down('Space');
+  assert.equal((await look(frame)).holding, true);
+  assert.deepEqual(page.errors, []);
+});
+
 test('it pauses when you look away and carries on when you tap', options, async () => {
   const page = await open();
   await page.mouse.move(400, 300);

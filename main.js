@@ -150,6 +150,7 @@
   addEventListener('pointerdown', (e) => {
     if (e.target.closest('#mute') || e.button > 0) return;
     e.preventDefault();
+    window.focus(); // inside a frame, a prevented press does not bring the keyboard with it
     fingers.add(e.pointerId);
     press();
   });
