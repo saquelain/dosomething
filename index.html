@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tongue Tied</title>
+<meta name="claude:search" content="Tongue Tied is a one-button arcade game about a round red frog who swings through a swamp by his tongue. Hold to grab a flower, let go to fly, eat flies to get fat, and stay out of the pond. Bright cartoon swamp that turns from morning to night. An endless swinging and jumping game with a best score.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  color-scheme: light;
+  background: #2f8f8c;
+  color: #fff;
+  font: 20px/1.3 'Lilita One', 'Arial Black', 'Arial Rounded MT Bold', sans-serif;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+[hidden] { display: none !important; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.over { position: fixed; left: 0; right: 0; text-align: center; pointer-events: none; }
+.big { text-shadow: 0 3px 0 #2a1830, 3px 0 0 #2a1830, -3px 0 0 #2a1830, 0 -3px 0 #2a1830, 2px 2px 0 #2a1830, -2px 2px 0 #2a1830, 2px -2px 0 #2a1830, -2px -2px 0 #2a1830, 0 7px 0 #2a1830; }
+.line { text-shadow: 0 2px 0 #2a1830, 2px 0 0 #2a1830, -2px 0 0 #2a1830, 0 -2px 0 #2a1830, 0 3px 0 #2a1830; }
+
+#title { top: 13%; padding: 0 16px; }
+#title h1 { font-size: clamp(54px, 13vmin, 118px); line-height: 0.92; font-weight: 400; transform: rotate(-3deg); color: #ffe24a; }
+#title p { margin-top: 22px; font-size: clamp(22px, 5vmin, 34px); }
+#best { min-height: 1.3em; }
+
+#score { top: 8px; font-size: 38px; line-height: 1; }
+#score small { font-size: 22px; }
+
+#mute {
+  position: fixed; top: 6px; right: 8px; z-index: 2;
+  min-height: 44px; padding: 0 14px;
+  font: 16px/1 'Lilita One', 'Arial Black', sans-serif;
+  color: #fff; background: rgb(0 0 0 / .28); border: 0; border-radius: 22px; cursor: pointer;
+}
+#mute:focus-visible { outline: 3px solid #ffe24a; }
+
+.card {
+  top: 50%; transform: translateY(-58%); margin: 0 auto; width: min(400px, calc(100% - 32px));
+  padding: 26px 24px 28px; border-radius: 26px;
+  background: #fff6df; color: #3a2138; box-shadow: 0 9px 0 #2a1830; border: 5px solid #2a1830;
+}
+#how-far { font-size: 78px; line-height: 1; color: #e8452c; }
+#verdict { margin-top: 6px; font-size: 24px; }
+#ate { margin-top: 2px; color: #7a5a70; }
+#again { display: inline-block; margin-top: 18px; padding: 13px 28px; border-radius: 30px; background: #2f8f4e; color: #fff; font-size: 25px; box-shadow: 0 5px 0 #1b5b30; }
+.record #verdict { color: #2f8f4e; }
+@media (max-height: 420px) {
+  #title { top: 15%; } #title p { margin-top: 10px; }
+  .card { padding: 14px 20px 18px; transform: translateY(-50%); } #how-far { font-size: 52px; } #again { margin-top: 10px; padding: 9px 24px; }
+}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="A round red frog hanging by his tongue from a flower over a pond"></canvas>
+
+<div id="score" class="over line" hidden><span id="metres">0</span> <small>m</small></div>
+
+<div id="title" class="over">
+  <h1 class="big">Tongue<br>Tied</h1>
+  <p class="line">Hold to grab. Let go to fly.</p>
+  <p id="best" class="line"></p>
+</div>
+
+<div id="result" class="over card" role="status" hidden>
+  <p id="how-far"></p>
+  <p id="verdict"></p>
+  <p id="ate"></p>
+  <p id="again">Tap to go again</p>
+</div>
+
+<div id="paused" class="over card" hidden>
+  <p id="verdict-paused">Paused</p>
+  <p id="again-paused">Tap to carry on</p>
+</div>
+
+<button id="mute" type="button" aria-pressed="false">Sound on</button>
+
+<script src="world.js"></script>
+<script src="draw.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
